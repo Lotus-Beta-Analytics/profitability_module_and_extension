@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_nrs" model="ir.ui.view">
+        <field name="name">res.partner.form.nrs</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="NRS E-Invoice" name="nrs_einvoice">
+                    <group>
+                        <field name="company_id" invisible="1"/>
+                        <field name="nrs_entity_id"/>
+                        <field name="nrs_buyer_type"/>
+                        <field name="nrs_payment_means_id" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

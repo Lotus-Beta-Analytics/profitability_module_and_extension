@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_nrs" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.nrs</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block" data-string="NRS E-Invoice" string="NRS E-Invoice">
+                    <h2>NRS E-Invoice Webhook</h2>
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane">
+                                <field name="nrs_auto_send"/>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="nrs_auto_send"/>
+                                <div class="text-muted">Submit customer invoices when they are posted.</div>
+                                <div class="content-group mt16">
+                                    <div class="row mt8">
+                                        <label for="nrs_webhook_url" class="col-lg-4 o_light_label"/>
+                                        <field name="nrs_webhook_url" placeholder="https://gateway.example/api/webhooks/erp/organization-id"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="nrs_webhook_secret" class="col-lg-4 o_light_label"/>
+                                        <field name="nrs_webhook_secret" password="True"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="nrs_timeout" class="col-lg-4 o_light_label"/>
+                                        <field name="nrs_timeout"/>
+                                    </div>
+                                    <div class="row mt16">
+                                        <button name="action_nrs_sync_resources" type="object"
+                                                string="Synchronize NRS Resources"
+                                                class="btn btn-secondary"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Portal sync and optional callback</span>
+                                <div class="text-muted">
+                                    Use <code>/nrs/invoices</code> as the portal sync URL.
+                                    For callbacks, configure the gateway callback URL as
+                                    <code>/nrs/webhook/callback</code> on this Odoo server.
+                                    Both endpoints use the secret below as a bearer token.
+                                </div>
+                                <div class="content-group mt16">
+                                    <label for="nrs_callback_secret" class="o_light_label"/>
+                                    <field name="nrs_callback_secret" password="True"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

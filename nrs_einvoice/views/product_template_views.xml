@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_nrs" model="ir.ui.view">
+        <field name="name">product.template.form.nrs</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="NRS E-Invoice" name="nrs_einvoice">
+                    <group>
+                        <field name="company_id" invisible="1"/>
+                        <field name="nrs_classification_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="nrs_tax_category_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="nrs_vat_exemption_id" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

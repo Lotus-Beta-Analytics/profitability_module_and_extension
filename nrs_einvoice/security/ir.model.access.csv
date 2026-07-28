@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_nrs_resource_user,nrs.resource user,model_nrs_resource,base.group_user,1,0,0,0
+access_nrs_resource_system,nrs.resource system,model_nrs_resource,base.group_system,1,1,1,1
